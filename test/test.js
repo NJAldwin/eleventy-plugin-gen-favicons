@@ -1,4 +1,4 @@
-const test = require('ava');
+const {default: test} = require('ava');
 const genFavicon = require('../favicon-gen');
 const genHtml = require('../html-gen');
 const fs = require('fs');
