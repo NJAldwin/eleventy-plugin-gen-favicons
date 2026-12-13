@@ -87,7 +87,7 @@ Example generated HTML:
 
 ## Security
 
-This package uses `sharp` and `png-to-ico` and at the time of publish shows no vulnerabilities in runtime dependencies with `npm audit`.  It is fully tested and should not alter any files other than the favicons it generates.
+This package uses `sharp` and `png-to-ico` and at the time of publish shows no vulnerabilities in runtime dependencies with `npm audit` (The only dev dependency issue, `tar`, is not actually used at all here (and there's no fix for it yet)).  It is fully tested and should not alter any files other than the favicons it generates.
 
 ## More Favicons
 
