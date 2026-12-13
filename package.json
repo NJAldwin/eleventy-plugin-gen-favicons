@@ -53,7 +53,7 @@
     "ava": "^8.6.0",
     "eslint": "^8.57.0",
     "eslint-config-google": "^0.14.0",
-    "icojs": "^0.18.0"
+    "icojs": "^1.0.2"
   },
   "engines": {
     "node": ">=20.9.0"
