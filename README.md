@@ -22,6 +22,8 @@ Available on [npm](https://www.npmjs.com/package/eleventy-plugin-gen-favicons).
 npm install --save-dev eleventy-plugin-gen-favicons
 ```
 
+Requires node 20.9.0 or later (as required by `sharp`).
+
 In `.eleventy.js` (or your config file if differently named), use `addPlugin`:
 
 ```js
@@ -85,7 +87,9 @@ Example generated HTML:
 
 ## Security
 
-This package uses `sharp` and `png-to-ico` and at the time of publish shows no vulnerabilities with `npm audit`.  It is fully tested and should not alter any files other than the favicons it generates.
+This package uses `sharp` and `png-to-ico` and at the time of publish shows no vulnerabilities in runtime dependencies with `npm audit`.  The single dev-only audit finding, `tar`, has no fix yet, but it is not used by any tests or dev code.
+
+This package is fully tested and should not alter any files other than the favicons it generates.
 
 ## More Favicons
 

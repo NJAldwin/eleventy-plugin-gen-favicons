@@ -1,4 +1,4 @@
-const test = require('ava');
+const {default: test} = require('ava');
 const genFavicon = require('../favicon-gen');
 const genHtml = require('../html-gen');
 const fs = require('fs');
@@ -57,7 +57,7 @@ const assertCorrectIcons = async (t, output, outDir, opts) => {
   t.assert(fs.existsSync(path.join(outDir, expectedFiles['googleLoading'])));
   t.is(expectManifest, fs.existsSync(path.join(outDir, expectedFiles['manifest'])));
 
-  const icoDims = (await ico.parse(fs.readFileSync(path.join(outDir, expectedFiles['ico']))))
+  const icoDims = (await ico.decodeIco(fs.readFileSync(path.join(outDir, expectedFiles['ico']))))
       .map((i) => [i.width, i.height]);
   t.deepEqual(expectedSizes['ico'].map((d) => [d, d]).sort(), icoDims.sort());
 

@@ -3,6 +3,14 @@
   "version": "1.1.3",
   "description": "Favicon generator plugin for eleventy",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "favicon-gen.js",
+    "html-gen.js",
+    "eslint.config.js",
+    "test/test.js",
+    "test/img/"
+  ],
   "scripts": {
     "lint": "eslint *.js test/**.js",
     "lintfix": "eslint --fix *.js test/**.js",
@@ -34,20 +42,25 @@
     "files": [
       "./test/*.js"
     ],
-    "watchMode.ignoreChanges": [
-      "./test/img/*",
-      "./test/gen/*"
-    ]
+    "watchMode": {
+      "ignoreChanges": [
+        "./test/img/*",
+        "./test/gen/*"
+      ]
+    }
   },
   "devDependencies": {
-    "ava": "^6.1.3",
-    "eslint": "^8.57.0",
+    "ava": "^8.6.0",
+    "eslint": "^10.17.0",
     "eslint-config-google": "^0.14.0",
-    "icojs": "^0.18.0"
+    "icojs": "^1.0.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   },
   "dependencies": {
     "fast-deep-equal": "^3.1.3",
     "png-to-ico": "^2.1.8",
-    "sharp": "^0.33.4"
+    "sharp": "^0.35.6"
   }
 }
