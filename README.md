@@ -50,7 +50,7 @@ Example:
 
 ## Usage
 
-Include the `favicons` shortcode somewhere within `<head>` in your template (all languages except **Handlebars** are supported):
+Include the `favicons` shortcode somewhere within `<head>` in your template (all languages except **Handlebars** are supported). The named-argument examples below use Nunjucks; see [Liquid templates](#liquid-templates) for Liquid syntax.
 
 ```njk
 <head>
@@ -75,6 +75,25 @@ Examples:
 {% favicons 'favicon.svg', appleIconBgColor='black', manifestData={name:'My Website'} %}
 {% favicons 'favicon.svg', appleIconBgColor='#f00', appleIconPadding=10, generateManifest=false %}
 ```
+
+### Liquid templates
+
+Liquid does not support the Nunjucks `key=value` shortcode argument syntax. Instead, pass an options object as the second positional argument. For example, define the object in the YAML front matter of your `.liquid` file (or in an Eleventy data file):
+
+```liquid
+---
+faviconOptions:
+  appleIconBgColor: "#000"
+  appleIconPadding: 10
+  manifestData:
+    name: My Website
+---
+<head>
+{% favicons 'favicon.svg', faviconOptions %}
+</head>
+```
+
+Without custom options, `{% favicons 'favicon.svg' %}` also works in Liquid. There is no need to render a separate Nunjucks template just to pass options.
 
 Example generated HTML:
 
