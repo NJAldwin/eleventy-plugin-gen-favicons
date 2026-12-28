@@ -1,6 +1,7 @@
 const {default: test} = require('ava');
 const genFavicon = require('../favicon-gen');
 const genHtml = require('../html-gen');
+const faviconsPlugin = require('../index');
 const fs = require('fs');
 const path = require('path');
 const ico = require('icojs');
@@ -278,4 +279,28 @@ test('generates html without manifest', async (t) => {
 `;
 
   t.is(expected, await genHtml(files));
+});
+
+
+test('shortcode accepts an options object as its second argument', async (t) => {
+  const outDir = path.join(genDir, 'shortcodeOptions');
+  let shortcode;
+  faviconsPlugin({
+    addAsyncShortcode(name, callback) {
+      t.is(name, 'favicons');
+      shortcode = callback;
+    },
+  }, {outputDir: outDir, manifestData: {name: 'Default'}});
+
+  const html = await shortcode(testSvg, {
+    appleIconBgColor: '#000',
+    appleIconPadding: 10,
+    manifestData: {name: 'My Website'},
+  });
+
+  t.is(html, await genHtml(expectedFiles));
+  await assertCorrectIcons(t, expectedFiles, outDir, {extraManifest: {name: 'My Website'}});
+  const pixel = await sharp(path.join(outDir, expectedFiles.apple))
+      .extract({left: 0, top: 0, width: 1, height: 1}).removeAlpha().raw().toBuffer();
+  t.deepEqual([...pixel], [0, 0, 0]);
 });
