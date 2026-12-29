@@ -1,6 +1,7 @@
 const {default: test} = require('ava');
 const genFavicon = require('../favicon-gen');
 const genHtml = require('../html-gen');
+const faviconsPlugin = require('../index');
 const fs = require('fs');
 const path = require('path');
 const ico = require('icojs');
@@ -278,4 +279,52 @@ test('generates html without manifest', async (t) => {
 `;
 
   t.is(expected, await genHtml(files));
+});
+
+const loadShortcode = (pluginOpts) => {
+  const shortcodes = {};
+  faviconsPlugin({
+    addAsyncShortcode: (name, fn) => {
+      shortcodes[name] = fn;
+    },
+  }, pluginOpts);
+  return shortcodes['favicons'];
+};
+
+test('errors via shortcode on too large apple padding', async (t) => {
+  const shortcode = loadShortcode({outputDir: genDir});
+
+  // 180 is invalid, so an exception means padding is passed through correctly
+  await t.throwsAsync(shortcode('test/img/testing.png', {appleIconPadding: 180}), {message: /Apple icon padding/});
+});
+
+test('generates via shortcode with plugin manifest data', async (t) => {
+  const outDir = path.join(genDir, 'shortcodePluginManifest');
+  const pluginData = {'name': 'plugin test name'};
+  const shortcode = loadShortcode({outputDir: outDir, manifestData: pluginData});
+  const html = await shortcode(testSvg);
+
+  t.is(await genHtml(expectedFiles), html);
+  await assertCorrectIcons(t, expectedFiles, outDir, {extraManifest: pluginData});
+});
+
+test('generates via shortcode with manifest data override', async (t) => {
+  const outDir = path.join(genDir, 'shortcodeManifestOverride');
+  const pluginData = {'name': 'plugin test name'};
+  const shortcodeData = {'name': 'shortcode test name'};
+  const shortcode = loadShortcode({outputDir: outDir, manifestData: pluginData});
+  const html = await shortcode(testSvg, {manifestData: shortcodeData});
+
+  t.is(await genHtml(expectedFiles), html);
+  await assertCorrectIcons(t, expectedFiles, outDir, {extraManifest: shortcodeData});
+});
+
+test('generates via shortcode without manifest override', async (t) => {
+  const outDir = path.join(genDir, 'shortcodeWithoutManifest');
+  const shortcode = loadShortcode({outputDir: outDir, generateManifest: true});
+  const html = await shortcode(testSvg, {generateManifest: false});
+  const {manifest: _manifest, ...expectedOutput} = expectedFiles;
+
+  t.is(await genHtml(expectedOutput), html);
+  await assertCorrectIcons(t, expectedOutput, outDir, {expectManifest: false});
 });

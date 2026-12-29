@@ -52,6 +52,8 @@ Example:
 
 Include the `favicons` shortcode somewhere within `<head>` in your template (all languages except **Handlebars** are supported):
 
+**NOTE** These examples use Nunjucks.  Liquid syntax is different if passing options -- see [below](#liquid-usage).
+
 ```njk
 <head>
 {% favicons 'my-source-image.svg', appleIconBgColor='#123' %}
@@ -83,6 +85,45 @@ Example generated HTML:
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+```
+
+## Liquid Usage
+
+Liquid templates require using an options object, as they do not support `key=value` arguments for shortcodes.
+
+Add a [global data file](https://www.11ty.dev/docs/data-global/) with the config.  In `_data/faviconOptions.json`:
+
+```json
+{
+  "appleIconBgColor": "#000",
+  "appleIconPadding": 10,
+  "manifestData": {"name": "My Website"}
+}
+```
+
+Within `<head>` in your template, add the `favicons` shortcode referencing the data file:
+
+```liquid
+<head>
+{% favicons 'my-source-image.svg', faviconOptions %}
+</head>
+```
+
+Front matter can be used instead, but it must be _layout_ front matter, not individual page front matter (as mentioned above, favicons are site-wide, so per-page differences are not supported):
+
+**NOTE** Colors with `#` must be quoted to avoid YAML interpreting them as comments.
+
+```liquid
+---
+faviconOptions:
+  appleIconBgColor: "#000"
+  appleIconPadding: 10
+  manifestData:
+    name: My Website
+---
+<head>
+{% favicons 'my-source-image.svg', faviconOptions %}
+</head>
 ```
 
 ## Security
